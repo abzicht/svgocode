@@ -55,18 +55,22 @@ cat drawing.svg | svgocode > drawing.gcode
 svgocode -s drawing.svg -g drawing.gcode
 ```
 
-By default, the travel distance between gcode segments is minimized via 2-Opt.
-2-Opt is an optimal algorithm for the travelling salesman problem (TSP). The
-implementation of this algorithm is not optimized and may be computationally
-expensive when ordering too many elements. Using `svgocode
---ordering-algorithm=`, the algorithm can be customized.
+By default, the travel distance between gcode segments is minimized via a
+greedy algorithm that finds a non-optimal solution for the travelling salesman
+problem (TSP).
+In addition, the optimal algorithm 2-Opt is available.
+The implementation of this algorithm is not optimized and may be
+computationally expensive when ordering too many elements.
+Using `svgocode --ordering-algorithm=`, the algorithm can be customized.
 
 The following algorithms are available:
 
 * `2opt`: Optimal, but not suitable for ordering thousands of elements.
-* `greedy`: Fast at finding a good, but not optimal solution.
+* `greedy`: Fast at finding a good, but not optimal solution. (default)
 * `none`: No ordering is performed. The gcode segments are ordered in the order of their associated SVG elements.
 * `reverse`: Reverses the segment order - the last SVG element will be drawn first.
+* `numinstructions` / `numinstructions-asc`: Order segments by number of GCODE instructions per
+  segment.
 
 ## Development
 
