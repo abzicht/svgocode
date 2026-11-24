@@ -70,7 +70,7 @@ func ParseTransform(input string) TransformChain {
 			m[7] = params[5]
 			transform = NewTransformMatrix(m)
 		case TransformCmdScale:
-			transform = NewScale(math64.VectorF2{X: params[0], Y: params[0]})
+			transform = NewScale(math64.VectorF2{X: params[0], Y: params[1]})
 		case TransformCmdScaleX:
 			transform = NewScale(math64.VectorF2{X: params[0], Y: 1})
 		case TransformCmdScaleY:
