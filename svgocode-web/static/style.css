@@ -1,21 +1,96 @@
 /**
  * Copyright (C) 2026 Abzicht (https://github.com/abzicht)
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * SVGOCODE Bootstrap theme. Bootstrap supplies the component primitives;
+ * these rules provide the site's brand colours, spacing and typography.
  */
-:root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #0b1020; color: #e7edf9; }
+:root {
+  --svgocode-ink: #172033;
+  --svgocode-muted: #64748b;
+  --svgocode-brand: #087f8c;
+  --svgocode-brand-dark: #075e69;
+  --svgocode-accent: #f59e0b;
+  --svgocode-surface: #ffffff;
+  --svgocode-background: #f5f7fb;
+  --bs-primary: var(--svgocode-brand);
+  --bs-primary-rgb: 8, 127, 140;
+  --bs-body-color: var(--svgocode-ink);
+  --bs-body-bg: var(--svgocode-background);
+  --bs-link-color: var(--svgocode-brand-dark);
+  --bs-link-hover-color: var(--svgocode-brand);
+}
 
-h1 { font-size: clamp(2.6rem, 7vw, 5rem); letter-spacing: -.06em; margin: .2rem 0; }
-h1 span { color: #61d4b3; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--svgocode-background);
+  color: var(--svgocode-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main.container { max-width: 1140px; padding-bottom: 3rem; padding-top: 2rem; }
+header {
+  align-items: center;
+  border-bottom: 1px solid #dfe5ef;
+  display: grid;
+  gap: .35rem 1.5rem;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+}
+.eyebrow {
+  color: var(--svgocode-brand);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  margin: 0;
+  text-transform: uppercase;
+}
+h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); font-weight: 800; letter-spacing: -.075em; line-height: .95; margin: .25rem 0 .65rem; }
+h1 span { color: var(--svgocode-brand); }
 h1 a { color: inherit; text-decoration: none; }
+header > p:not(.eyebrow) { color: var(--svgocode-muted); grid-column: 1; margin: 0; max-width: 42rem; }
+header nav { align-self: end; display: flex; gap: .35rem; grid-column: 2; grid-row: 1 / span 3; }
+header nav a { border-radius: 2rem; color: var(--svgocode-ink); font-weight: 600; padding: .5rem .85rem; text-decoration: none; }
+header nav a:hover, header nav a:focus-visible { background: #dceff1; color: var(--svgocode-brand-dark); }
+.project-link { align-items: center; background: var(--svgocode-brand); border-radius: .5rem; color: #fff; display: inline-flex; font-weight: 700; gap: .4rem; justify-self: start; margin-top: 1.1rem; padding: .6rem .9rem; text-decoration: none; transition: background .15s ease, transform .15s ease; }
+.project-link:hover, .project-link:focus-visible { background: var(--svgocode-brand-dark); color: #fff; transform: translateY(-1px); }
+
+.content-page { margin: 0 auto 2rem; max-width: 820px; }
+.content-page h2 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 750; letter-spacing: -.045em; margin: .35rem 0 1rem; }
+.content-page p, .content-page li { color: #475569; line-height: 1.7; }
+.content-page pre { background: #172033; border-radius: .6rem; color: #e2e8f0; margin: 1.5rem 0; overflow-x: auto; padding: 1rem 1.15rem; }
+.content-page code { color: var(--svgocode-brand-dark); }
+.content-page pre code { color: inherit; }
+.content-page table { background: var(--svgocode-surface); }
+.example-list { list-style: none; padding: 0; }
+.example-list a { color: var(--svgocode-brand-dark); font-weight: 700; }
+.example-list span { color: var(--svgocode-muted); display: block; }
+
+.configuration-panel { background: var(--svgocode-surface); border: 0; border-top: .3rem solid var(--svgocode-brand); margin: 0 auto; max-width: 1040px; padding: clamp(1.25rem, 3vw, 2.25rem); }
+.section-heading { align-items: end; border-bottom: 1px solid #e8edf4; display: flex; gap: 1rem; justify-content: space-between; margin-bottom: .5rem; padding-bottom: 1rem; }
+.section-heading h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); font-weight: 750; letter-spacing: -.04em; margin: .25rem 0 0; }
+.section-help, small, .message { color: var(--svgocode-muted); }
+.section-help { margin: 0; max-width: 22rem; text-align: right; }
+.configuration-panel .form-control, .configuration-panel .form-select { border-color: #cbd5e1; }
+.configuration-panel .form-control:focus, .configuration-panel .form-select:focus { border-color: var(--svgocode-brand); box-shadow: 0 0 0 .25rem rgba(8, 127, 140, .15); }
+.configuration-panel fieldset { border: 1px solid #dbe3ed; border-radius: .6rem; padding: .75rem 1rem 1rem; }
+.configuration-panel legend { color: var(--svgocode-brand-dark); font-weight: 750; margin-bottom: 0; padding: 0 .35rem; width: auto; }
+.configuration-panel .form-check-input:checked { background-color: var(--svgocode-brand); border-color: var(--svgocode-brand); }
+.configuration-panel .btn-primary { --bs-btn-bg: var(--svgocode-brand); --bs-btn-border-color: var(--svgocode-brand); --bs-btn-hover-bg: var(--svgocode-brand-dark); --bs-btn-hover-border-color: var(--svgocode-brand-dark); }
+.configuration-panel .message { min-height: 1.5rem; margin: 1.25rem 0 .5rem; }
+.configuration-panel .message[data-status="error"] { color: #b42318; }
+.config-preview { background: #172033; border-radius: .5rem; color: #e2e8f0; margin-top: .75rem; max-height: 24rem; overflow: auto; padding: 1rem; white-space: pre-wrap; }
+.configuration-panel details summary { color: var(--svgocode-brand-dark); cursor: pointer; font-weight: 700; }
+
+footer { align-items: center; border-top: 1px solid #dfe5ef; color: var(--svgocode-muted); display: flex; gap: 1rem; justify-content: space-between; margin-top: 3rem; padding-top: 1.25rem; }
+.gdpr-link { color: var(--svgocode-brand-dark); font-weight: 600; }
+
+@media (max-width: 700px) {
+  main.container { padding-top: 1.25rem; }
+  header { display: block; }
+  header nav { margin-top: 1.25rem; }
+  header nav a { padding-left: 0; padding-right: 1rem; }
+  .section-heading { align-items: start; display: block; }
+  .section-help { margin-top: .75rem; text-align: left; }
+  footer { align-items: start; flex-direction: column; }
+}

@@ -11,16 +11,20 @@
   <body>
     <main class="container">
       <header>
+        <div class="row">
+          <div class="col-12 col-xl-6 col-lg-8">
+            <a href="{{ site.BaseURL }}">
+              <img alt="SVGOCOD" class="img-fluid" src="{{ "build/svgocode.png" | relURL }}" />
+            </a>
+          </div>
+        </div>
         <p class="eyebrow">SVG TO GCODE</p>
-        <h1>
-          <a href="{{ site.BaseURL }}">SV<span>GO</span>CODE</a>
-        </h1>
         <nav aria-label="Main navigation">
           <a href="{{ "converter/" | relURL }}">Converter</a>
           <a href="{{ "documentation/" | relURL }}">Documentation</a>
         </nav>
         {{ if .IsHome }}
-        <p>Convert SVG to GCODE. The backbone for penplotter projects.</p>
+        <p>Convert SVG to GCODE. Powering penplotter projects.</p>
         {{ end }}
         <a class="project-link" href="https://github.com/abzicht/svgocode" target="_blank" rel="noopener noreferrer">
           SVGOCODE on GitHub <span aria-hidden="true">↗</span>
