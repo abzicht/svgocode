@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>{{ if .IsHome }}SVGOCODE{{ else }}{{ .Title }} · SVGOCODE{{ end }}</title>
+    <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">SVG TO GCODE</p>
+        <h1>
+          <a href="{{ site.BaseURL }}">SV<span>GO</span>CODE</a>
+        </h1>
+        <nav aria-label="Main navigation">
+          <a href="{{ "converter/" | relURL }}">Converter</a>
+          <a href="{{ "documentation/" | relURL }}">Documentation</a>
+        </nav>
+        {{ if .IsHome }}
+        <p>Convert SVG to GCODE. The backbone for penplotter projects.</p>
+        {{ end }}
+        <a class="project-link" href="https://github.com/abzicht/svgocode" target="_blank" rel="noopener noreferrer">
+          SVGOCODE on GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+      {{ block "main" . }}{{ end }}
+      <footer>
+        <a class="gdpr-link" href="{{ .Site.Params.footer.gdpr_link }}">
+          GDPR / Impressum
+        </a>
+        <span class="footer__copy">{{ .Site.Params.footer.copyright }}</span>
+      </footer>
+    </main>
+    {{ block "scripts" . }}{{ end }}
+  </body>
+</html>

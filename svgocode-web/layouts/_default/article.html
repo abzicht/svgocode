@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <article class="content-page">
+    <p class="eyebrow">{{ .Params.type }}</p>
+    <h2>{{ .Title }}</h2>
+    <p>{{ .Description }}</p>
+    {{ with .TableOfContents }}
+      <details class="table-of-contents" open>
+        <summary>Contents</summary>
+        {{ . }}
+      </details>
+    {{ end }}
+    {{ .Content }}
+  </article>
+{{ end }}

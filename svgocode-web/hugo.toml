@@ -1,0 +1,12 @@
+baseURL = "/"
+locale = "en"
+title = "SVGOCODE"
+
+[markup]
+  [markup.highlight]
+    style = "monokai"
+
+[params]
+  [params.footer]
+      copyright = "© 2026 Abzicht"
+      gdpr_link = "https://unorder.xyz/gdpr/"

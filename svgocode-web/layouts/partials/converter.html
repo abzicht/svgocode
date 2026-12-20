@@ -1,0 +1,73 @@
+{{ $defaultProgram := "// Copy the input tape to the output tape.\nmain in:# -> done\nmain in:0 -> main in::R out:0\nmain in:1 -> main in::R out:1\ndone" }}
+{{ $files := dict }}
+{{ range $name, $path := .filePaths }}
+  {{ $cleanPath := path.Clean (printf "%s" $path) }}
+  {{ if or (hasPrefix $cleanPath "content/") (hasPrefix $cleanPath "static/") }}
+    {{ $files = merge $files (dict $name (readFile $cleanPath)) }}
+  {{ else }}
+    {{ errorf "program file path %q must be inside content/ or static/" $path }}
+  {{ end }}
+{{ end }}
+{{ with .files }}
+  {{ $files = merge $files . }}
+{{ end }}
+{{ if not $files }}
+  {{ $files = dict "main.tm" $defaultProgram }}
+{{ end }}
+{{ $entryFile := .entryFile | default "main.tm" }}
+{{ $input := .input | default "" }}
+{{ $maxSteps := .maxSteps | default "100000" }}
+{{ $isReadonly := .isReadonly | default false }}
+{{ $includeDirs := .includeDirs | default (slice) }}
+<script id="initial-files" type="application/json" data-entry-file="{{ $entryFile }}" data-wasm-url="{{ "build/turingo.wasm" | relURL }}">{{ $files | jsonify | safeJS }}</script>
+<script id="include-dirs" type="application/json">{{ $includeDirs | jsonify | safeJS }}</script>
+<section class="editor" id="turingo-editor" aria-label="Turingo program files">
+  <div class="file-bar">
+    <div id="file-tabs" class="file-tabs" role="tablist" aria-label="Program files"></div>
+    <div class="file-actions">
+      <button id="add-file" class="secondary {{ if $isReadonly }}hidden{{ end }}" type="button">New File</button>
+      <button id="upload-files" class="secondary {{ if $isReadonly }}hidden{{ end }}" type="button">Upload files</button>
+      <button id="download-files" class="secondary" type="button">Download files</button>
+      <input id="file-upload-input" type="file" accept=".tm,text/plain" multiple hidden>
+    </div>
+  </div>
+	<textarea id="program" spellcheck="false" {{ if $isReadonly }}disabled{{ end }}></textarea>
+</section>
+<div class="controls">
+  <label>Entrypoint <select id="entry-file" aria-label="Entrypoint"></select></label>
+  <label>Input tape (append) <input id="input" value="{{ $input }}" aria-label="Input tape values"></label>
+	<label># Steps <input id="limit" type="number" min="1" value="{{ $maxSteps }}" aria-label="Step limit"></label>
+  <div class="control-actions" role="group" aria-label="Simulation controls">
+    <button id="tm-run" disabled>Loading WebAssembly…</button>
+    <button id="tm-step" disabled>Step</button>
+    <button id="tm-reset" disabled>Reset</button>
+  </div>
+</div>
+<p id="message" class="message" role="status">Starting the Go runtime…</p>
+<p id="machine-stats" class="machine-stats hidden" aria-live="polite">
+  <span class="machine-stat"><span class="machine-stat-label">Step</span><span id="step-counter" class="machine-stat-value">0</span></span>
+  <span class="machine-stat"><span class="machine-stat-label">State</span><code id="current-state" class="machine-stat-value">—</code></span>
+  <span class="machine-stat"><span class="machine-stat-label">Transition</span><code id="current-transition" class="machine-stat-value">—</code></span>
+</p>
+<div class="simulation-visuals">
+  <section id="tapes" class="tapes" aria-live="polite"></section>
+  <section class="state-graph-panel" aria-labelledby="state-graph-heading">
+    <div class="state-graph-toolbar">
+      <h2 id="state-graph-heading">Program state graph</h2>
+      <button id="state-graph-back" class="secondary hidden" type="button">Back</button>
+    </div>
+    <div id="state-graph" aria-live="polite"><p>Run or step the program to compile it and display its states.</p></div>
+    <aside id="state-graph-transitions" class="state-graph-transitions hidden" aria-live="polite">
+      <h3>Transitions</h3>
+      <ul id="state-graph-transition-list"></ul>
+    </aside>
+  </section>
+</div>
+<details>
+  <summary>About Turingo</summary>
+  <p>
+    Turingo is a programming language for Turing Machines.
+    Turingo programs can be run in the terminal and locally in the browser.
+    Where is the code? The code is here: <a href="https://github.com/abzicht/turingo">github.com/abzicht/turingo</a>.
+  </p>
+</details>

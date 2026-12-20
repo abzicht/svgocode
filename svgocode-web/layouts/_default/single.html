@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <article class="content-page">
+    <p class="eyebrow">{{ .Params.type }}</p>
+    <h2>{{ .Title }}</h2>
+    {{ .Content }}
+  </article>
+  {{ partial "converter.html" (dict "files" .Params.files "filePaths" .Params.filePaths "entryFile" .Params.entryFile "input" .Params.input "maxSteps" .Params.maxSteps "isReadonly" .Params.isReadonly "includeDirs" .Params.includedirs ) }}
+{{ end }}
+
+{{ define "scripts" }}
+  {{ partial "scripts.html" . }}
+{{ end }}
