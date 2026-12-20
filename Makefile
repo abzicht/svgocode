@@ -20,6 +20,10 @@ targetwasm=$(webbuilddir)/$(webname)
 targetweb=$(hugobuilddir)
 wasmjs=$(webbuilddir)/wasm_exec.js
 weblogo=$(webbuilddir)/svgocode.png
+bootstrap_css_src=https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css
+bootstrap_js_src=https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css
+bootstrap_css=$(webbuilddir)/bootstrap.min.css
+bootstrap_js=$(webbuilddir)/bootstrap.bundle.min.js
 
 wasm_files=$(wildcard $(webdir)/wasm/*.go $(webdir)/wasm/**/*.go)
 web_files=$(wildcard $(webdir)/static/* $(webdir)/static/**/* $(webdir)/content/* $(webdir)/content/**/* $(webdir)/layouts/* $(webdir)/layouts/**/* )
@@ -63,16 +67,24 @@ gdb: $(target_dbg)
 
 # Website and WASM stuff { { {
 
+$(webbuilddir):
+	-mkdir $@
+
 $(weblogo): $(notdir $(weblogo))
 	cp $< $@
 
-$(wasmjs): $(dir $(wasmjs))
+$(bootstrap_css): $(webbuilddir)
+	curl $(bootstrap_css_src) > $@
+$(bootstrap_js): $(webbuilddir)
+	curl $(bootstrap_js_src) > $@
+
+$(wasmjs): $(webbuilddir)
 	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" $@
 
 $(targetwasm): $(go_files) $(wasm_files) $(wasmjs)
 	GOOS=js GOARCH=wasm go build -o $@ ./$(webdir)/wasm
 
-$(targetweb): $(targetwasm) $(web_files) $(weblogo)
+$(targetweb): $(targetwasm) $(web_files) $(weblogo) $(bootstrap_css) $(bootstrap_js)
 	hugo --source $(webdir)
 
 web: $(targetweb)

@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111827">
     <title>{{ if .IsHome }}SVGOCODE{{ else }}{{ .Title }} · SVGOCODE{{ end }}</title>
+    <link href="{{ "build/bootstrap.min.css" | relURL }}" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH">
     <link rel="stylesheet" href="{{ "style.css" | relURL }}">
   </head>
   <body>
-    <main>
+    <main class="container">
       <header>
         <p class="eyebrow">SVG TO GCODE</p>
         <h1>
@@ -34,5 +35,6 @@
       </footer>
     </main>
     {{ block "scripts" . }}{{ end }}
+    <script src="{{ "build/bootstrap.bundle.min.js" | relURL }}" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   </body>
 </html>
